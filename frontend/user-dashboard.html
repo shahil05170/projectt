@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Portal – User Dashboard</title>
+  <link rel="stylesheet" href="user-dashboard.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">🏛️</div>
+        <div>
+          <div class="sidebar-logo-title">Civic Portal</div>
+          <div class="sidebar-logo-sub">Citizen Issue Reporting</div>
+        </div>
+      </div>
+      <ul class="sidebar-nav">
+        <li>
+          <button id="navOverview" class="active">
+            <span class="icon">🏠</span>
+            <span>Overview</span>
+          </button>
+        </li>
+        <li>
+          <button id="navReport">
+            <span class="icon">📝</span>
+            <span>Report Issue</span>
+          </button>
+        </li>
+        <li>
+          <button id="navMyIssues">
+            <span class="icon">📂</span>
+            <span>My Issues</span>
+          </button>
+        </li>
+        <li>
+          <button id="navPublicFeed">
+            <span class="icon">🌐</span>
+            <span>Public Feed</span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-title">Civic Portal Dashboard</div>
+          <div class="topbar-subtitle">Track and manage city issues reported by citizens</div>
+        </div>
+        <div class="topbar-right">
+          <div class="welcome-pill">Welcome, <span id="welcomeName">Citizen</span></div>
+          <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <div class="main-scroll">
+        <section id="overviewSection" class="overview-section">
+          <div class="overview-header">
+            <div class="page-title-wrap">
+              <div class="page-icon">🏠</div>
+              <div>
+                <h1>Dashboard Overview</h1>
+                <p>Summary of civic issues reported through this portal</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Total Issues</div>
+                <div class="stat-value" id="statTotal">0</div>
+              </div>
+              <div class="stat-icon">⚠️</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Open (Pending / In progress)</div>
+                <div class="stat-value" id="statPending">0</div>
+              </div>
+              <div class="stat-icon">⏳</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Resolved</div>
+                <div class="stat-value" id="statResolved">0</div>
+              </div>
+              <div class="stat-icon">✅</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Reports with Photos</div>
+                <div class="stat-value" id="statWithMedia">0</div>
+              </div>
+              <div class="stat-icon">📷</div>
+            </div>
+          </div>
+
+          <div class="live-grid">
+            <article class="live-card" id="liveReportCard">
+              <div class="live-card-header">
+                <div>
+                  <h2>Report Issue</h2>
+                  <p>Capture a new civic problem with photos and location.</p>
+                </div>
+                <span class="live-icon">📝</span>
+              </div>
+              <div class="live-card-main">
+                <div class="pill-count"><span id="liveMyToday">0</span> created this session</div>
+                <button type="button" class="live-cta" id="liveReportCta">Start report</button>
+              </div>
+            </article>
+
+            <article class="live-card" id="liveMyCard">
+              <div class="live-card-header">
+                <div>
+                  <h2>My Issues</h2>
+                  <p>Track all reports you have submitted from this device.</p>
+                </div>
+                <span class="live-icon">📂</span>
+              </div>
+              <div class="live-card-main">
+                <div class="pill-row">
+                  <span class="pill-count"><span id="liveMyCount">0</span> total</span>
+                  <span class="pill-muted"><span id="liveMyOpen">0</span> open</span>
+                </div>
+                <div class="live-snippet" id="liveMyLast">No issues created yet.</div>
+              </div>
+            </article>
+
+            <article class="live-card" id="liveFeedCard">
+              <div class="live-card-header">
+                <div>
+                  <h2>Public Feed</h2>
+                  <p>See what other citizens are reporting in your city.</p>
+                </div>
+                <span class="live-icon">🌐</span>
+              </div>
+              <div class="live-card-main">
+                <div class="pill-row">
+                  <span class="pill-count"><span id="liveFeedTotal">0</span> public issues</span>
+                </div>
+                <div class="live-snippet" id="liveFeedTop">No public reports yet.</div>
+              </div>
+            </article>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Quick Actions</h2>
+            <div class="quick-actions-row">
+              <button type="button" class="quick-btn secondary" id="qaReport">
+                <span>Report new issue</span>
+              </button>
+              <button type="button" class="quick-btn green" id="qaMyIssues">
+                <span>View my issues</span>
+              </button>
+              <button type="button" class="quick-btn orange" id="qaPublicFeed">
+                <span>Browse public feed</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Recent Activity</h2>
+            <ul id="recentActivity" class="recent-list">
+              <li class="recent-empty">No recent activity</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <button class="fab" id="fabNewIssue">+</button>
+
+  <script src="user-dashboard.js"></script>
+</body>
+</html>

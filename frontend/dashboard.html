@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Civic Portal – Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="header">
+      <div class="badge"><span class="dot"></span> e-सहायता </div>
+      <div class="actions">
+        <button class="ghost" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button id="tabReport" class="active">Report Issue</button>
+      <button id="tabList">My Reports <span id="myCount" class="tab-count">0</span></button>
+      <button id="tabPublic">Public Feed <span id="pubCount" class="tab-count">0</span></button>
+    </div>
+
+    <section id="reportSection" class="grid">
+      <div class="card">
+        <h2 class="title" style="margin-bottom:12px">Create a new report</h2>
+        <div class="row">
+          <div>
+            <label for="title">Title</label>
+            <input id="title" type="text" placeholder="Short summary" />
+          </div>
+          <div>
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="Drainage">Drainage</option>
+              <option value="Public Safety">Public Safety</option>
+              <option value="Garbage">Garbage</option>
+              <option value="Road Damage">Road Damage</option>
+              <option value="Traffic">Traffic</option>
+              <option value="Fire">Fire</option>
+              <option value="Electricity">Electricity</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="severity">Severity: <span id="sevVal">3</span>/5</label>
+            <input id="severity" type="range" min="1" max="5" value="3" />
+          </div>
+          <div>
+            <label>Priority score</label>
+            <div class="inline"><span id="scorePreview" class="score">–</span><span class="muted">(auto)</span></div>
+          </div>
+        </div>
+        <div>
+          <label for="description">Description</label>
+          <textarea id="description" rows="4" placeholder="Describe the issue and impact"></textarea>
+        </div>
+        <div class="row">
+          <div>
+            <label for="photo">Photo</label>
+            <div class="camera-box">
+              <div class="inline">
+                <button id="openCameraBtn" type="button" class="ghost">Open camera</button>
+                <button id="captureBtn" type="button" class="ghost hidden">Capture photo</button>
+                <button id="closeCameraBtn" type="button" class="ghost hidden">Close</button>
+              </div>
+              <video id="cameraPreview" class="camera-video hidden" autoplay playsinline></video>
+            </div>
+            <div id="photoPreview" class="preview"></div>
+          </div>
+          <div>
+            <label>Reporter</label>
+            <div class="inline" style="margin-bottom:8px">
+              <input id="anonymous" type="checkbox" />
+              <span class="muted">Report anonymously</span>
+            </div>
+            <div id="contactFields">
+              <div style="margin-bottom:8px"><input id="contactEmail" type="email" placeholder="Email (optional)" /></div>
+              <div><input id="contactPhone" type="tel" placeholder="Phone (optional)" /></div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Location</label>
+            <div class="inline" style="margin-bottom:8px">
+              <button id="locateBtn" class="ghost" type="button">Use my location</button>
+              <button id="initMapBtn" class="ghost" type="button">Open map</button>
+            </div>
+            <div class="row">
+              <div>
+                <label for="lat">Latitude</label>
+                <input id="lat" type="text" placeholder="lat" />
+              </div>
+              <div>
+                <label for="lng">Longitude</label>
+                <input id="lng" type="text" placeholder="lng" />
+              </div>
+            </div>
+            <div style="margin-top:8px">
+              <input id="locationNote" type="text" placeholder="Address or nearby landmark (optional)" />
+            </div>
+          </div>
+        </div>
+        <div id="map" class="map hidden"></div>
+        <div style="margin-top:12px" class="inline">
+          <button id="submitBtn" type="button">Submit report</button>
+          <span id="submitMsg" class="success hidden">Saved</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="title" style="margin-bottom:12px">Quick actions</h3>
+        <div class="quick-actions">
+          <button id="quickStartCamera" type="button">Capture issue with camera</button>
+          <button id="quickUseLocation" type="button" class="ghost">Use my current location</button>
+          <button id="quickMyReports" type="button" class="ghost">View my reports</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="listSection" class="hidden">
+      <div class="card" style="margin-bottom:12px">
+        <div class="list-filters">
+          <select id="filterCategory">
+            <option value="">All categories</option>
+            <option>Drainage</option>
+            <option>Public Safety</option>
+            <option>Garbage</option>
+            <option>Road Damage</option>
+            <option>Traffic</option>
+            <option>Fire</option>
+            <option>Electricity</option>
+            <option>Other</option>
+          </select>
+          <select id="filterStatus">
+            <option value="">Any status</option>
+            <option value="pending">Pending</option>
+            <option value="in_progress">In progress</option>
+            <option value="resolved">Resolved</option>
+          </select>
+          <select id="sortBy">
+            <option value="score">Sort by score</option>
+            <option value="new">Newest first</option>
+            <option value="severity">Severity</option>
+          </select>
+          <input id="searchText" type="text" placeholder="Search title/description" />
+        </div>
+      </div>
+      <div id="list" class="cards"></div>
+    </section>
+
+    <section id="publicSection" class="hidden">
+      <div class="card" style="margin-bottom:12px">
+        <div class="list-filters">
+          <select id="feedFilterCategory">
+            <option value=""></option>
+            <option>Drainage</option>
+            <option>Public Safety</option>
+            <option>Garbage</option>
+            <option>Road Damage</option>
+            <option>Traffic</option>
+            <option>Fire</option>
+            <option>Electricity</option>
+            <option>Other</option>
+          </select>
+          <select id="feedSortBy">
+            <option value="votes">Sort by votes</option>
+            <option value="score">Sort by score</option>
+            <option value="new">Newest first</option>
+          </select>
+          <input id="feedSearchText" type="text" placeholder="Search title/description" />
+          <div class="inline">
+            <button id="feedExportBtn" class="ghost" type="button">Export feed</button>
+            <button id="feedImportBtn" class="ghost" type="button">Import feed</button>
+            <input id="feedImportFile" type="file" accept="application/json" class="hidden" />
+          </div>
+        </div>
+      </div>
+      <div id="feedList" class="cards"></div>
+    </section>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

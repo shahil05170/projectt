@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Portal – Sign up</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="background-overlay"></div>
+
+  <div class="login-shell">
+    <div class="card">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Create citizen account
+      </div>
+
+      <h1 class="title">Sign up to report issues</h1>
+      <p class="subtitle">
+        Register once and securely track all the city issues you report.
+      </p>
+
+      <form id="signupForm">
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <div class="input-wrapper">
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="identifierSignup">Email or mobile number</label>
+          <div class="input-wrapper">
+            <input
+              id="identifierSignup"
+              name="identifier"
+              type="text"
+              placeholder="you@example.com / +91-98765XXXXX"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="passwordSignup">Password</label>
+          <div class="input-wrapper">
+            <input
+              id="passwordSignup"
+              name="password"
+              type="password"
+              placeholder="Create a password"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="citySignup">City / municipality</label>
+          <div class="input-wrapper">
+            <select id="citySignup" name="city">
+              <option value="">Select your city (optional)</option>
+              <option value="demo-city-1">Demo City – Ward 1</option>
+              <option value="demo-city-2">Demo City – Ward 2</option>
+              <option value="other">Other / Not listed</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          Create account
+          <span>→</span>
+        </button>
+
+        <p class="footer-note" style="margin-top:0.75rem;">
+          Already have an account?
+          <a href="Index.html" class="link">Back to sign in</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="signup.js"></script>
+</body>
+</html>

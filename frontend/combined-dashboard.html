@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Portal - Dashboard</title>
+    <link rel="stylesheet" href="combined-dashboard.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-layout">
+        <aside class="sidebar">   
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">🛠️</div>
+                <div>
+                    <div class="sidebar-logo-title">Civic Portal</div>
+                    <div class="sidebar-logo-sub">Citizen Issue Reporting</div>
+                </div>
+            </div>
+            <ul class="sidebar-nav">
+                <li>
+                    <button id="navOverview" class="active">
+                        <span class="icon">📊</span>
+                        <span>Overview</span>
+                    </button>
+                </li>
+                <li>
+                    <button id="navReport">
+                        <span class="icon">📝</span>
+                        <span>Report Issue</span>
+                    </button>
+                </li>
+                <li>
+                    <button id="navMyIssues">
+                        <span class="icon">📂</span>
+                        <span>My Issues</span>
+                    </button>
+                </li>
+                <li>
+                    <button id="navPublicFeed">
+                        <span class="icon">🌐</span>
+                        <span>Public Feed</span>
+                    </button>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main">        
+            <header class="topbar"> 
+                <div class="topbar-left">
+                    <div class="topbar-title">Civic Portal Dashboard</div>
+                    <div class="topbar-subtitle">Track and manage city issues reported by citizens</div>
+                </div>
+                <div class="topbar-right">
+                    <div class="welcome-pill">Welcome, <span id="welcomeName">Citizen</span></div>
+                    <button class="logout-btn" id="logoutBtn">Logout</button>
+                </div>
+            </header>
+
+            <div class="main-scroll">
+                <!-- Overview Section -->
+                <section id="overviewSection" class="overview-section">
+                    <div class="overview-header">
+                        <div class="page-title-wrap">
+                            <div class="page-icon">📊</div>
+                            <div>
+                                <h1>Dashboard Overview</h1>
+                                <p>Summary of civic issues reported through this portal</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div>
+                                <div class="stat-label">Total Issues</div>
+                                <div class="stat-value" id="statTotal">0</div>
+                            </div>
+                            <div class="stat-icon">⚠️</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>
+                                <div class="stat-label">Open (Pending / In progress)</div>
+                                <div class="stat-value" id="statPending">0</div>
+                            </div>
+                            <div class="stat-icon">⏳</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>
+                                <div class="stat-label">Resolved</div>
+                                <div class="stat-value" id="statResolved">0</div>
+                            </div>
+                            <div class="stat-icon">✅</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>
+                                <div class="stat-label">Reports with Photos</div>
+                                <div class="stat-value" id="statWithMedia">0</div>
+                            </div>
+                            <div class="stat-icon">📷</div>
+                        </div>
+                    </div>
+
+                    <div class="live-grid">
+                        <article class="live-card" id="liveReportCard">
+                            <div class="live-card-header">
+                                <div>
+                                    <h2>Report Issue</h2>
+                                    <p>Capture a new civic problem with photos and location.</p>
+                                </div>
+                                <span class="live-icon">📝</span>
+                            </div>
+                            <div class="live-card-main">
+                                <div class="pill-count"><span id="liveMyToday">0</span> created this session</div>
+                                <button type="button" class="live-cta" id="liveReportCta">Start report</button>
+                            </div>
+                        </article>        
+
+                        <article class="live-card" id="liveMyCard">
+                            <div class="live-card-header">
+                                <div>
+                                    <h2>My Issues</h2>
+                                    <p>Track all reports you have submitted from this device.</p>
+                                </div>
+                                <span class="live-icon">📂</span>
+                            </div>
+                            <div class="live-card-main">
+                                <div class="pill-row">
+                                    <span class="pill-count"><span id="liveMyCount">0</span> total</span>
+                                    <span class="pill-muted"><span id="liveMyOpen">0</span> open</span>
+                                </div>
+                                <div class="live-snippet" id="liveMyLast">No issues created yet.</div>
+                            </div>
+                        </article>        
+
+                        <article class="live-card" id="liveFeedCard">
+                            <div class="live-card-header">
+                                <div>
+                                    <h2>Public Feed</h2>
+                                    <p>See what other citizens are reporting in your city.</p>
+                                </div>
+                                <span class="live-icon">🌐</span>
+                            </div>
+                            <div class="live-card-main">
+                                <div class="pill-row">
+                                    <span class="pill-count"><span id="liveFeedTotal">0</span> public issues</span>
+                                </div>
+                                <div class="live-snippet" id="liveFeedTop">No public reports yet.</div>
+                            </div>
+                        </article>        
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">Quick Actions</h2>
+                        <div class="quick-actions-row">
+                            <button type="button" class="quick-btn secondary" id="qaReport">
+                                <span>Report new issue</span>
+                            </button>
+                            <button type="button" class="quick-btn green" id="qaMyIssues">
+                                <span>View my issues</span>
+                            </button>
+                            <button type="button" class="quick-btn orange" id="qaPublicFeed">
+                                <span>Browse public feed</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">Recent Activity</h2>
+                        <ul id="recentActivity" class="recent-list">
+                            <li class="recent-empty">No recent activity</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Report Section -->
+                <section id="reportSection" class="hidden">
+                    <div class="header">
+                        <div>
+                            <div class="title">Report New Issue</div>
+                            <div class="badge"><span class="dot"></span>Live tracking</div>
+                        </div>
+                        <div class="actions">
+                            <button id="resetFormBtn" class="ghost">Reset form</button>
+                        </div>
+                    </div>
+
+                    <div class="grid">
+                        <div class="card">
+                            <h2 style="margin-bottom:16px">Basic Information</h2>
+                            
+                            <form id="reportForm">
+                                <div class="row">
+                                    <div>
+                                        <label for="category">Category <span class="required">*</span></label>
+                                        <select id="category" required>
+                                            <option value="">Select a category</option>
+                                            <option value="Drainage">🌊 Drainage</option>
+                                            <option value="Public Safety">🚨 Public Safety</option>
+                                            <option value="Garbage">🗑️ Garbage & Waste</option>
+                                            <option value="Road Damage">🛣️ Road Damage</option>
+                                            <option value="Traffic">🚦 Traffic</option>
+                                            <option value="Fire">🔥 Fire</option>
+                                            <option value="Electricity">⚡ Electricity</option>
+                                            <option value="Other">❓ Other</option>
+                                        </select>
+                                        <small class="hint">Choose the most relevant category for your issue</small>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div>
+                                        <label for="severity">Severity Level: <span id="sevVal" class="severity-badge">3</span>/5</label>
+                                        <input id="severity" type="range" min="1" max="5" value="3" />
+                                        <div class="severity-scale">
+                                            <span class="scale-label low">Low</span>
+                                            <span class="scale-label mid">Medium</span>
+                                            <span class="scale-label high">Critical</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label>Priority Score</label>
+                                        <div class="score-display">
+                                            <span id="scorePreview" class="score-value">—</span>
+                                            <span class="score-label">/100</span>
+                                        </div>
+                                        <small class="hint">Auto-calculated based on category, severity & time</small>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="title">Title <span class="required">*</span></label>
+                                    <input id="title" type="text" placeholder="Brief summary of the issue" required />
+                                    <small class="hint">Be specific: e.g., "Pothole on Main Street near Bank"</small>
+                                </div>
+
+                                <div>
+                                    <label for="description">Detailed Description <span class="required">*</span></label>
+                                    <textarea id="description" rows="4" placeholder="Describe the issue, its impact, and any relevant details" required></textarea>
+                                    <small class="hint" id="charCount">0/500 characters</small>
+                                </div>
+
+                                <hr style="margin:16px 0;border:none;border-top:1px solid rgba(148,163,184,.2)">
+                                <h3 style="margin-bottom:12px">📸 Media & Evidence</h3>
+
+                                <div>
+                                    <label>Photo Evidence</label>
+                                    <div class="camera-box">
+                                        <div class="camera-controls">
+                                            <button id="openCameraBtn" type="button" class="btn-secondary">📱 Open Camera</button>
+                                            <button id="captureBtn" type="button" class="btn-secondary hidden">📷 Capture Photo</button>
+                                            <button id="closeCameraBtn" type="button" class="ghost hidden">✕ Close</button>
+                                        </div>
+                                        <video id="cameraPreview" class="camera-video hidden" autoplay playsinline></video>
+                                    </div>
+                                    <div id="photoPreview" class="preview"></div>
+                                    <small class="hint">Up to 4 photos. JPG/PNG format. Compress automatically for privacy.</small>
+                                    <div class="photo-counter">
+                                        <span id="photoCount">0</span>/4 photos attached
+                                    </div>
+                                </div>
+
+                                <hr style="margin:16px 0;border:none;border-top:1px solid rgba(148,163,184,.2)">
+                                <h3 style="margin-bottom:12px">📍 Location</h3>
+
+                                <div class="row">
+                                    <div>
+                                        <label>Use GPS Location</label>
+                                        <div class="location-controls">
+                                            <button id="locateBtn" class="btn-secondary" type="button">🎯 Get My Location</button>
+                                            <button id="initMapBtn" class="btn-secondary" type="button">🗺️ Open Map</button>
+                                        </div>
+                                        <small class="hint">Improves accuracy of issue resolution. Your precise location is kept private.</small>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div>
+                                        <label for="lat">Latitude</label>
+                                        <input id="lat" type="text" placeholder="e.g., 40.7128" readonly />
+                                    </div>
+                                    <div>
+                                        <label for="lng">Longitude</label>
+                                        <input id="lng" type="text" placeholder="e.g., -74.0060" readonly />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="locationNote">Address or Landmark <span class="optional">(optional)</span></label>
+                                    <input id="locationNote" type="text" placeholder="e.g., Corner of Main & 5th, near the red mailbox" />
+                                    <small class="hint">Helps others locate the issue if GPS is unavailable</small>
+                                </div>
+
+                                <div id="map" class="map hidden"></div>
+
+                                <hr style="margin:16px 0;border:none;border-top:1px solid rgba(148,163,184,.2)">
+                                <h3 style="margin-bottom:12px">👤 Reporter Information</h3>
+
+                                <div>
+                                    <label class="checkbox-label">
+                                        <input id="anonymous" type="checkbox" />
+                                        <span>Report Anonymously</span>
+                                    </label>
+                                    <small class="hint">Your identity stays hidden from the public. Only officials see contact details.</small>
+                                </div>
+
+                                <div id="contactFields">
+                                    <div>
+                                        <label for="contactEmail">Email <span class="optional">(optional)</span></label>
+                                        <input id="contactEmail" type="email" placeholder="your@email.com" />
+                                        <small class="hint">We'll use this to send updates about your report</small>
+                                    </div>
+                                    <div>
+                                        <label for="contactPhone">Phone <span class="optional">(optional)</span></label>
+                                        <input id="contactPhone" type="tel" placeholder="+1 (555) 000-0000" />
+                                        <small class="hint">For urgent follow-ups by officials</small>
+                                    </div>
+                                </div>
+
+                                <hr style="margin:16px 0;border:none;border-top:1px solid rgba(148,163,184,.2)">
+                                <h3 style="margin-bottom:12px">🔒 Privacy & Encryption</h3>
+
+                                <div>
+                                    <label class="checkbox-label">
+                                        <input id="encryptReport" type="checkbox" />
+                                        <span>Encrypt Sensitive Details</span>
+                                    </label>
+                                    <small class="hint">Password-protect your report details. Only you can decrypt.</small>
+                                </div>
+
+                                <div id="encryptFields" class="hidden">
+                                    <div>
+                                        <label for="encryptPass">Encryption Password</label>
+                                        <input id="encryptPass" type="password" placeholder="Create a strong password" />
+                                        <small class="hint">⚠️ You cannot recover this report if you forget the password</small>
+                                    </div>
+                                </div>
+
+                                <div class="form-footer">
+                                    <div class="form-actions">
+                                        <button id="submitBtn" type="button" class="btn-primary">Submit Report</button>
+                                        <button id="saveDraftBtn" type="button" class="btn-secondary">Save as Draft</button>
+                                        <button id="resetFormBtn" type="button" class="ghost">Clear Form</button>
+                                    </div>
+                                    <div id="submitMsg" class="success-message hidden">✓ Report submitted successfully</div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="card info-sidebar">
+                            <h3>📋 Tips for Better Reports</h3>
+                            <div class="tips-list">
+                                <div class="tip">
+                                    <span class="tip-icon">📸</span>
+                                    <div>
+                                        <strong>Add Photos</strong>
+                                        <p>Photos increase priority score and help officials respond faster</p>
+                                    </div>
+                                </div>
+                                <div class="tip">
+                                    <span class="tip-icon">📍</span>
+                                    <div>
+                                        <strong>Set Location</strong>
+                                        <p>Use GPS for accurate location. This speeds up resolution time</p>
+                                    </div>
+                                </div>
+                                <div class="tip">
+                                    <span class="tip-icon">✍️</span>
+                                    <div>
+                                        <strong>Be Specific</strong>
+                                        <p>More details = faster response. Include what happened and when</p>
+                                    </div>
+                                </div>
+                                <div class="tip">
+                                    <span class="tip-icon">⚠️</span>
+                                    <div>
+                                        <strong>Set Correct Severity</strong>
+                                        <p>Honest severity ratings help prioritize urgent issues</p>
+                                    </div>
+                                </div>
+                                <div class="tip">
+                                    <span class="tip-icon">🔒</span>
+                                    <div>
+                                        <strong>Privacy Protected</strong>
+                                        <p>Your personal data is never shown on public feeds</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr style="margin:16px 0;border:none;border-top:1px solid rgba(148,163,184,.2)">
+                            
+                            <h3>⚡ Quick Actions</h3>
+                            <div class="quick-actions-sidebar">
+                                <button id="quickStartCamera" type="button" class="quick-action-btn">
+                                    <span class="icon">📱</span>
+                                    <span>Take Photo</span>
+                                </button>
+                                <button id="quickUseLocation" type="button" class="quick-action-btn">
+                                    <span class="icon">📍</span>
+                                    <span>Use Location</span>
+                                </button>
+                                <button id="quickFillSample" type="button" class="quick-action-btn ghost">
+                                    <span class="icon">📝</span>
+                                    <span>Sample Text</span>
+                                </button>
+                            </div>
+
+                            <hr style="margin:16px 0;border:none;border-top:1px solid rgba(148,163,184,.2)">
+
+                            <h3>🎯 Report Status</h3>
+                            <div class="status-info">
+                                <div class="status-item">
+                                    <span class="status-label">Form Complete:</span>
+                                    <span id="formStatus" class="status-value">0%</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Current Priority:</span>
+                                    <span id="currentPriority" class="status-value">—</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Estimated Category:</span>
+                                    <span id="estimatedCategory" class="status-value">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- My Issues Section -->
+                <section id="listSection" class="hidden">
+                    <div class="card" style="margin-bottom:12px">
+                        <div class="list-filters">
+                            <select id="filterCategory">
+                                <option value="">All categories</option>
+                                <option>Drainage</option>
+                                <option>Public Safety</option>
+                                <option>Garbage</option>
+                                <option>Road Damage</option>
+                                <option>Traffic</option>
+                                <option>Fire</option>
+                                <option>Electricity</option>
+                                <option>Other</option>
+                            </select>
+                            <select id="filterStatus">
+                                <option value="">Any status</option>
+                                <option value="pending">Pending</option>
+                                <option value="in_progress">In progress</option>
+                                <option value="resolved">Resolved</option>
+                            </select>
+                            <select id="sortBy">
+                                <option value="score">Sort by score</option>
+                                <option value="new">Newest first</option>
+                                <option value="severity">Severity</option>
+                            </select>
+                            <input id="searchText" type="text" placeholder="Search title/description" />
+                        </div>
+                    </div>
+                    <div id="list" class="cards"></div>
+                </section>
+
+                <!-- Public Feed Section -->
+                <section id="publicSection" class="hidden">
+                    <div class="card" style="margin-bottom:12px">
+                        <div class="list-filters">
+                            <select id="feedFilterCategory">
+                                <option value="">All categories</option>
+                                <option>Drainage</option>
+                                <option>Public Safety</option>
+                                <option>Garbage</option>
+                                <option>Road Damage</option>
+                                <option>Traffic</option>
+                                <option>Fire</option>
+                                <option>Electricity</option>
+                                <option>Other</option>
+                            </select>
+                            <select id="feedSortBy">
+                                <option value="votes">Sort by votes</option>
+                                <option value="score">Sort by score</option>
+                                <option value="new">Newest first</option>
+                            </select>
+                            <input id="feedSearchText" type="text" placeholder="Search title/description" />
+                            <div class="inline">
+                                <button id="feedExportBtn" class="ghost" type="button">Export feed</button>
+                                <button id="feedImportBtn" class="ghost" type="button">Import feed</button>
+                                <input id="feedImportFile" type="file" accept="application/json" class="hidden" />
+                            </div>
+                        </div>
+                    </div>
+                    <div id="feedList" class="cards"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <button class="fab" id="fabNewIssue">+</button>           
+    <script src="combined-dashboard.js"></script>
+</body>
+</html>
